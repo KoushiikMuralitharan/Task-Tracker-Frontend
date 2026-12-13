@@ -1,0 +1,103 @@
+
+    <header>
+        <div class="header-left">
+            <span>Task Tracker</span>
+        </div>
+        <div class="header-right">
+            <span class="user-info">{{ username }}</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="tasks-overview">
+            <div class="controls-container">
+                <div class="tasks-header">
+                    <h4>Tasks</h4>
+                    <span>{{ taskCount }} Item(s) In Total</span>
+                </div>
+                <div class="controls">
+                    <button class="clients-projects-btn">Clients & Projects</button>
+                    <button class="refresh-btn">&#x21bb;</button>
+                    <a href="/taskpage">
+                        <button class="add-task-btn" >+ Add Task</button>
+                    </a>
+                </div>
+            </div>
+            <div class="date-picker">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="tdates" (change)="GetTasks($event)">
+            </div>
+        </section>
+
+        <section class="added-tasks">
+            <h3>Added Tasks</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><input type="checkbox"></th>
+                        <th>Client</th>
+                        <th>Project</th>
+                        <th>Task Title</th>
+                        <th>Assigned To</th>
+                        <th>Task Completed</th>
+                        <th>Date</th>
+                        <th>Edit</th> 
+                        <th>Add Activity</th>
+                        <th>Delete</th>
+                        <th>Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="tasks.length === 0">
+                        <td colspan="11" class="no-tasks">No tasks to display</td>
+                    </tr>
+                    <tr *ngFor="let task of tasks">
+                        <td><input type="checkbox"/></td>
+                        <td>{{ task.clientName }}</td>
+                        <td>{{ task.projectName }}</td>
+                        <td>{{ task.title }}</td>
+                        <td>{{ task.assignedTo }}</td>
+                        <td>completed</td>
+                        <td>{{ task.taskDate }}</td>
+                        <td><button (click)="EditTask(task)">Edit</button></td>
+                        <td><button (click)="AddActivity(task.taskId)">Add Activity</button></td>
+                        <td><button (click)="DeleteTask(task.taskId)">Delete</button></td>
+                        <td>{{ task.eta }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="added-activities">
+            <h3>Added Activities</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><input type="checkbox"></th>
+                        <th>Client</th>
+                        <th>Project</th>
+                        <th>Task Title</th>
+                        <th>Activity</th>
+                        <th>Description</th>
+                        <th>Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="activityArray.length === 0">
+                        <td colspan="7" class="no-activities">No activities to display</td>
+                    </tr>
+                    
+                        <tr *ngFor="let item of activityArray">
+                            <td><input type="checkbox"></td>
+                            <td>{{ item.task.clientName }}</td>
+                            <td>{{ item.task.projectName }}</td>
+                            <td>{{ item.task.title }}</td>
+                            <td>{{ item.activities.title }}</td>
+                            <td>{{ item.activities.descriptionField }}</td>
+                            <td>{{ item.activities.activityHours }}</td>
+                        </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
