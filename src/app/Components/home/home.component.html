@@ -1,4 +1,3 @@
-
     <header>
         <div class="header-left">
             <span>Task Tracker</span>
@@ -16,16 +15,14 @@
                     <span>{{ taskCount }} Item(s) In Total</span>
                 </div>
                 <div class="controls">
-                    <button class="clients-projects-btn">Clients & Projects</button>
-                    <button class="refresh-btn">&#x21bb;</button>
-                    <a href="/taskpage">
-                        <button class="add-task-btn" >+ Add Task</button>
-                    </a>
+                    <button type="button" class="clients-projects-btn">Clients &amp; Projects</button>
+                    <button type="button" class="refresh-btn" (click)="refreshTasks()">&#x21bb;</button>
+                    <button type="button" class="add-task-btn" (click)="goToAddTask()">+ Add Task</button>
                 </div>
             </div>
             <div class="date-picker">
                 <label for="date">Date</label>
-                <input type="date" id="date" name="tdates" (change)="GetTasks($event)">
+                <input type="date" id="date" name="tdates" [(ngModel)]="selectedDate" (change)="GetTasks($event)">
             </div>
         </section>
 
@@ -59,9 +56,9 @@
                         <td>{{ task.assignedTo }}</td>
                         <td>completed</td>
                         <td>{{ task.taskDate }}</td>
-                        <td><button (click)="EditTask(task)">Edit</button></td>
-                        <td><button (click)="AddActivity(task.taskId)">Add Activity</button></td>
-                        <td><button (click)="DeleteTask(task.taskId)">Delete</button></td>
+                        <td><button type="button" (click)="EditTask(task)">Edit</button></td>
+                        <td><button type="button" (click)="AddActivity(task.taskId)">Add Activity</button></td>
+                        <td><button type="button" (click)="DeleteTask(task.taskId)">Delete</button></td>
                         <td>{{ task.eta }}</td>
                     </tr>
                 </tbody>
@@ -100,4 +97,3 @@
             </table>
         </section>
     </main>
-

@@ -17,6 +17,8 @@
             id="username"
             placeholder="Enter your name"
             required
+            minlength="3"
+            maxlength="100"
             [(ngModel)]="user.userName"
           />
         </div>
@@ -28,6 +30,8 @@
             id="passcode"
             placeholder="Enter an password"
             required
+            minlength="6"
+            maxlength="100"
             [(ngModel)]="user.password"
           />
         </div>
@@ -35,7 +39,7 @@
           <button type="submit">Sign Up</button>
         </div>
         <div class="align-contents">
-          <a href="/">already have an account...</a>
+          <a routerLink="/">already have an account...</a>
         </div>
       </div>
     </form>

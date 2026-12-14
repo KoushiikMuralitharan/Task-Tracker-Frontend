@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Task } from '../../Modal/Task';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TaskService } from '../../Services/task.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UserService } from '../../Services/user.service';
@@ -14,7 +14,7 @@ import { AddActivityComponent } from './add-activity/add-activity.component';
 @Component({
   selector: 'app-add-task-page',
   standalone: true,
-  imports: [FormsModule,CommonModule,AddTaskComponent,AddActivityComponent],
+  imports: [FormsModule, CommonModule, RouterLink, AddTaskComponent, AddActivityComponent],
   templateUrl: './add-task-page.component.html',
   styleUrl: './add-task-page.component.css'
 })

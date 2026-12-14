@@ -1,10 +1,10 @@
 <div class="tabs">
     <ul>
-      <li [ngClass]="{active: currentTab === 'activities'}" (click)="switchTab('activities')">
-        <button (click)="GetActivitiesByUser()">Activities</button>
+      <li [ngClass]="{active: currentTab === 'activities'}">
+        <button type="button" (click)="openActivitiesTab()">Activities</button>
       </li>
-      <li [ngClass]="{active: currentTab === 'new-activity'}" (click)="switchTab('new-activity')">
-        <button>New Activities</button>
+      <li [ngClass]="{active: currentTab === 'new-activity'}">
+        <button type="button" (click)="switchTab('new-activity')">New Activities</button>
       </li>
     </ul>
   </div>
@@ -29,8 +29,8 @@
             <td>{{ activity.title }}</td>
             <td>{{ activity.activityHours }}</td>
             <td>{{ activity.descriptionField }}</td>
-            <td><button (click)="EditActivity(activity)">Edit</button></td>
-            <td><button (click)="DeleteActivity(activity.activityId)">Delete</button></td>
+            <td><button type="button" (click)="EditActivity(activity)">Edit</button></td>
+            <td><button type="button" (click)="DeleteActivity(activity.activityId)">Delete</button></td>
           </tr>
         </tbody>
       </table>
@@ -41,7 +41,7 @@
     <main>
         <section class="activity-section">
             <div class="activity-header">
-                <h2>New Activity</h2>
+                <h2>{{ editMode ? 'Edit Activity' : 'New Activity' }}</h2>
                 <div class="activity-status">
                     <span class="activity-count">Number of Activities: {{ activityCount }}</span>
                     <span class="total-hours">Total Hours: {{ hour }}</span>
@@ -49,7 +49,7 @@
             </div>
     
             <form class="activity-form" #addActivityForm="ngForm" (ngSubmit)="editMode ? UpdateActivity(addActivityForm) : onSaveActivity(addActivityForm)">
-                <h3>New Activity</h3>
+                <h3>{{ editMode ? 'Edit Activity' : 'New Activity' }}</h3>
                 
                 <div class="form-group">
                     <label for="activityTitle">Title <span class="required">*</span></label>
@@ -64,13 +64,13 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="activityHours">Hours <span class="required">*</span></label>
-                        <input type="number" id="activityHours" name="aHours" required [(ngModel)]="activity.activityHours">
-                        <span class="error-message">Please add realistic hours. An Activity should not exceed 2 hours.</span>
+                        <input type="number" id="activityHours" name="aHours" required min="0.01" max="24" step="0.01" [(ngModel)]="activity.activityHours">
+                        <span class="error-message">Please add realistic hours (0.01 to 24 hours).</span>
                     </div>
                 </div>
 
                 <div class="form-actions">
-                    <button class="clear-btn">Clear</button>
+                    <button type="button" class="clear-btn" (click)="clearForm(addActivityForm)">Clear</button>
                     <button *ngIf="!editMode" type="submit" class="save-btn">Save</button>
                     <button *ngIf="editMode" type="submit" class="save-btn">Edit</button>
                 </div>
@@ -79,4 +79,3 @@
     </main>
     
   </div>
-  
